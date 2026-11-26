@@ -41,24 +41,24 @@ main{max-width:960px;margin:0 auto;padding:0 22px 90px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ===== hero: łamigłówka „połącz kropki” ===== */
-/* prowadnica jak w zeszycie; łuk zostaje W hero (bez ujemnego top), żeby sticky header go nie ucinał */
-.kropki-tlo{position:absolute;left:50%;top:4px;transform:translateX(-50%);width:min(1040px,112%);
+/* reguły pod .hero — żeby nie przesuwały łuku na bramce hasła */
+.hero .kropki-tlo{position:absolute;left:50%;top:4px;transform:translateX(-50%);width:min(1040px,112%);
   height:min(36vw,230px);max-height:250px;pointer-events:none;overflow:visible;opacity:.55;z-index:0}
-.kropki-tlo .prowadnica{fill:none;stroke:#d7dfe9;stroke-width:1.5;stroke-dasharray:3 8;stroke-linecap:round}
-.kropki-tlo .linia{fill:none;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;
+.hero .kropki-tlo .prowadnica{fill:none;stroke:#d7dfe9;stroke-width:1.5;stroke-dasharray:3 8;stroke-linecap:round}
+.hero .kropki-tlo .linia{fill:none;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:100;stroke-dashoffset:100;filter:url(#softGlow);
   animation:rysujLuk 1.65s cubic-bezier(.55,.08,.3,1) .22s forwards}
-.kropki-tlo .kropka{opacity:0;transform-box:fill-box;transform-origin:center;
+.hero .kropki-tlo .kropka{opacity:0;transform-box:fill-box;transform-origin:center;
   animation:kropkaZapala .45s cubic-bezier(.34,1.55,.5,1) forwards}
-.kropki-tlo .kropka.rdzen{fill:#fff;stroke-width:2.2}
-.kropki-tlo text{opacity:0;fill:#94a3b8;font-size:11px;font-weight:800;font-family:inherit;text-anchor:middle;
+.hero .kropki-tlo .kropka.rdzen{fill:#fff;stroke-width:2.2}
+.hero .kropki-tlo text{opacity:0;fill:#94a3b8;font-size:11px;font-weight:800;font-family:inherit;text-anchor:middle;
   animation:numerWchodzi .4s ease forwards}
 @keyframes rysujLuk{to{stroke-dashoffset:0}}
 @keyframes kropkaZapala{from{opacity:0;transform:scale(.15)}to{opacity:1;transform:none}}
 @keyframes numerWchodzi{to{opacity:.85}}
 @media (prefers-reduced-motion:reduce){
-  .kropki-tlo .linia{animation:none;stroke-dashoffset:0}
-  .kropki-tlo .kropka,.kropki-tlo text{animation:none;opacity:1}
+  .hero .kropki-tlo .linia{animation:none;stroke-dashoffset:0}
+  .hero .kropki-tlo .kropka,.hero .kropki-tlo text{animation:none;opacity:1}
 }
 
 /* ===== hero ===== */
@@ -68,7 +68,7 @@ main{max-width:960px;margin:0 auto;padding:0 22px 90px}
   color:#4257e0;background:rgba(96,126,255,.1);border:1px solid rgba(96,126,255,.28);padding:5px 14px;border-radius:999px;
   margin:min(22vw,148px) 0 20px}
 @media (max-width:640px){
-  .kropki-tlo{opacity:.35;height:160px;width:120%}
+  .hero .kropki-tlo{opacity:.35;height:160px;width:120%}
   .hero .etap{margin-top:118px}
 }
 .hero h1{font-size:clamp(26px,4.2vw,42px);font-weight:800;letter-spacing:-.025em;line-height:1.16;text-wrap:balance}
@@ -376,7 +376,9 @@ main{max-width:960px;margin:0 auto;padding:0 22px 90px}
 /* ===== bramka hasła ===== */
 /* motyw „połącz kropki” powtórzony lokalnie, bo bramka trafia też na podstrony,
    które nie mają stylów łuku z hero — stąd własne nazwy klatek kluczowych */
-.bramka .kropki-tlo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* reset transform/left z .kropki-tlo hero — inaczej łuk ucieka w lewo względem tytułu */
+.bramka .kropki-tlo{position:absolute;inset:0;width:100%;height:100%;left:0;top:0;transform:none;
+  pointer-events:none;overflow:visible}
 .bramka .kropki-tlo .prowadnica{fill:none;stroke:#d7dfe9;stroke-width:1.5;stroke-dasharray:3 8;stroke-linecap:round}
 .bramka .kropki-tlo .linia{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;
   animation:bramkaRysuj 1.5s cubic-bezier(.55,.08,.3,1) .18s forwards}
@@ -395,7 +397,8 @@ body.zamkniete > header, body.zamkniete > main{display:none}
 .bramka{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:18px;padding:24px;background:var(--bg);text-align:center}
 .bramka .oprawa{position:relative;width:min(470px,88vw);aspect-ratio:420/150}
-.bramka .oprawa .kropki-tlo{position:absolute;inset:0;width:100%;height:100%;opacity:1}
+.bramka .oprawa .kropki-tlo{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;
+  transform:none;opacity:1}
 .bramka h1{margin:2px 0 0;font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.02em}
 .bramka p{max-width:400px;font-size:14.5px;line-height:1.6;color:var(--muted)}
 .bramka form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
@@ -1409,7 +1412,7 @@ function odtworzKropki(){
 const bin = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
 async function odszyfruj(haslo){
-  const odp = await fetch("nauczyciel.enc?v=1795691605", {cache:"no-store"});
+  const odp = await fetch("nauczyciel.enc?v=1795691933", {cache:"no-store"});
   if(!odp.ok) throw Object.assign(new Error("brak danych"), {kod:"dane"});
   const paczka = await odp.json();
   const baza = await crypto.subtle.importKey(
