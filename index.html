@@ -393,13 +393,12 @@ main{max-width:960px;margin:0 auto;padding:0 22px 90px}
 }
 body.zamkniete > header, body.zamkniete > main{display:none}
 .bramka{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:22px;padding:24px;background:var(--bg);text-align:center}
-.bramka .oprawa{position:relative;width:min(470px,88vw);aspect-ratio:420/150;
-  display:flex;align-items:center;justify-content:center}
-.bramka .oprawa .kropki-tlo{opacity:1}
-.bramka h1{position:relative;margin-top:22px;font-size:clamp(22px,3.2vw,30px);font-weight:800;letter-spacing:-.02em}
-.bramka p{max-width:390px;font-size:14.5px;line-height:1.6;color:var(--muted)}
-.bramka form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  justify-content:center;gap:18px;padding:24px;background:var(--bg);text-align:center}
+.bramka .oprawa{position:relative;width:min(470px,88vw);aspect-ratio:420/150}
+.bramka .oprawa .kropki-tlo{position:absolute;inset:0;width:100%;height:100%;opacity:1}
+.bramka h1{margin:2px 0 0;font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.02em}
+.bramka p{max-width:400px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.bramka form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
 .bramka input{width:250px;padding:13px 18px;font-size:15px;font-family:inherit;
   border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none;transition:.15s}
 .bramka input:focus{border-color:var(--brand)}
@@ -440,10 +439,10 @@ body.zamkniete > header, body.zamkniete > main{display:none}
       <text x="371" y="63"  style="animation-delay:1.42s">6</text>
       <text x="403" y="145" style="animation-delay:1.64s">7</text>
     </svg>
-    <h1>Połącz kropki</h1>
   </div>
-  <p>Powiązania międzyprzedmiotowe w podstawie programowej — wersja testowa.
-  Wpisz hasło, aby zobaczyć moduł dla nauczyciela.</p>
+  <h1>Połącz kropki</h1>
+  <p>Jak te same pojęcia wracają na różnych przedmiotach — wersja testowa.
+  Wpisz hasło, żeby wejść.</p>
   <form onsubmit="return otworz(event)">
     <input id="haslo" type="password" placeholder="Hasło" autocomplete="current-password" autofocus>
     <button id="wejdz" type="submit">Wejdź</button>
@@ -1410,7 +1409,7 @@ function odtworzKropki(){
 const bin = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
 async function odszyfruj(haslo){
-  const odp = await fetch("nauczyciel.enc?v=1794747502", {cache:"no-store"});
+  const odp = await fetch("nauczyciel.enc?v=1795691605", {cache:"no-store"});
   if(!odp.ok) throw Object.assign(new Error("brak danych"), {kod:"dane"});
   const paczka = await odp.json();
   const baza = await crypto.subtle.importKey(
